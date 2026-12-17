@@ -423,3 +423,30 @@ button, input, textarea { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Real photography ---------- */
+.hero-photo { margin: 0; background: var(--linen-deep); }
+.hero-photo::after { background: linear-gradient(180deg, rgba(35,31,27,0) 60%, rgba(35,31,27,.28)); }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+.hero-photo .sample-label { z-index: 3; }
+.gallery-section { background: var(--linen); }
+.gallery-grid { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 20px; }
+.gallery-item { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: var(--linen-deep); box-shadow: var(--shadow); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.gallery-item:hover img { transform: scale(1.03); }
+.gallery-item figcaption {
+  position: absolute; left: 14px; bottom: 14px; padding: 7px 13px; border-radius: 999px;
+  background: rgba(250, 248, 245, .94); color: var(--espresso); font-weight: 600; font-size: .88rem;
+}
+.hp-field { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.calc-form { position: relative; }
+.btn[disabled] { opacity: .7; cursor: progress; transform: none; }
+@media (max-width: 1024px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:first-child { grid-row: span 2; aspect-ratio: auto; }
+}
+@media (max-width: 680px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
+  .hero-photo { aspect-ratio: 4 / 3; }
+}

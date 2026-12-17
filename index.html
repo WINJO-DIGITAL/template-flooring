@@ -12,7 +12,15 @@
   <meta property="og:title" content="Alder &amp; Oak Flooring | Flooring &amp; Tiling Specialists">
   <meta property="og:description" content="We bring samples to your door. Free home measure, clear written quotes, supply and fit across Blackpool and the Fylde Coast.">
   <meta property="og:url" content="https://template-flooring-rosy.vercel.app/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://template-flooring-rosy.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alder &amp; Oak Flooring — Beautiful floors, properly fitted.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alder &amp; Oak Flooring | Flooring &amp; Tiling Specialists">
+  <meta name="twitter:description" content="We bring samples to your door. Free home measure, clear written quotes, supply and fit across Blackpool and the Fylde Coast.">
+  <meta name="twitter:image" content="https://template-flooring-rosy.vercel.app/og-image.png">
+  <link rel="preload" as="image" href="assets/images/herringbone-living-room.jpg" fetchpriority="high">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,19 +111,11 @@
           </ul>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="showroom">
-            <svg class="showroom-floor" viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice">
-              <defs id="hero-patterns"></defs>
-              <rect width="520" height="440" fill="url(#floor-hero)"/>
-            </svg>
-            <div class="sample-fan">
-              <div class="sample-board sb1"><svg viewBox="0 0 120 300" preserveAspectRatio="none"><rect width="120" height="300" fill="url(#sw-hero-1)"/></svg></div>
-              <div class="sample-board sb2"><svg viewBox="0 0 120 300" preserveAspectRatio="none"><rect width="120" height="300" fill="url(#sw-hero-2)"/></svg></div>
-              <div class="sample-board sb3"><svg viewBox="0 0 120 300" preserveAspectRatio="none"><rect width="120" height="300" fill="url(#sw-hero-3)"/></svg></div>
-              <div class="sample-label"><span>Sample box</span><strong>Delivered &amp; shown in your home</strong></div>
-            </div>
-          </div>
+        <div class="hero-visual">
+          <figure class="showroom hero-photo">
+            <img id="hero-image" src="assets/images/herringbone-living-room.jpg" alt="Bright living room with a natural oak herringbone floor, blue sofa and white media unit" width="1400" height="934" fetchpriority="high" decoding="async">
+            <figcaption class="sample-label"><span>Real oak herringbone</span><strong>Supplied &amp; fitted in your home</strong></figcaption>
+          </figure>
           <div class="hero-badge">
             <svg viewBox="0 0 24 24"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM9 5h6v2H9z"/></svg>
             <div><strong>Free home visit</strong><span>Measure + samples</span></div>
@@ -198,6 +198,7 @@
                 <label class="field"><span>Postcode</span><input type="text" id="c-postcode" name="postcode" autocomplete="postal-code" required></label>
                 <label class="field"><span>Preferred day <small>(optional)</small></span><input type="text" id="c-day" name="day" placeholder="e.g. Saturday morning"></label>
                 <label class="field field-full"><span>Anything else? <small>(optional)</small></span><textarea id="c-notes" name="notes" rows="2" placeholder="e.g. two rooms, stairs, pets at home"></textarea></label>
+                <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" id="c-hp" name="_hp" tabindex="-1" autocomplete="off"></label></div>
               </div>
               <p class="calc-error" id="err-4" role="alert" hidden></p>
               <div class="calc-nav calc-nav-final">
@@ -210,7 +211,7 @@
                   </a>
                 </div>
               </div>
-              <p class="privacy-note" id="privacy-note">This template preview doesn't send or store your details. On a live client site, this form connects to the business's email or booking system.</p>
+              <p class="privacy-note" id="privacy-note">We'll only use your details to arrange your free home measure. Prefer to talk? Send your summary on WhatsApp or call us.</p>
             </fieldset>
 
             <!-- Done -->
@@ -241,6 +242,23 @@
         <div class="tabs" id="range-tabs" role="tablist" aria-label="Filter flooring range"></div>
         <div class="range-grid" id="range-grid" role="tabpanel" aria-live="polite"></div>
         <p class="range-note">Colours shown are illustrative examples. Ask for real samples to see true colours and finishes.</p>
+      </div>
+    </section>
+
+    <!-- ================= PHOTO GALLERY ================= -->
+    <section class="section gallery-section" id="gallery" data-feature="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Floors in real homes</p>
+          <h2 id="gallery-title">See how the right floor transforms a room</h2>
+          <p class="section-lead">From classic herringbone to warm oak planks and porcelain tiles — a few examples of the finishes we supply and fit.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-item"><img src="assets/images/oak-floor-hallway.jpg" alt="Hallway with light oak plank flooring and a walnut sideboard" width="1000" height="1500" decoding="async"><figcaption>Oak plank hallway</figcaption></figure>
+          <figure class="gallery-item"><img src="assets/images/wood-floor-dining-room.jpg" alt="Open-plan dining and living room with light wood flooring" width="1400" height="934" decoding="async"><figcaption>Wood floor dining room</figcaption></figure>
+          <figure class="gallery-item"><img src="assets/images/tiled-bathroom.jpg" alt="Modern bathroom with large-format wall and floor tiles" width="1400" height="934" decoding="async"><figcaption>Tiled bathroom</figcaption></figure>
+        </div>
+        <p class="range-note">Example photography for this template preview.</p>
       </div>
     </section>
 

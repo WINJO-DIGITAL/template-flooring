@@ -164,6 +164,25 @@
       '<rect width="240" height="180" fill="url(#' + id + ')"/></svg>';
   }
 
+  /* ---------------- Photos ---------------- */
+  function renderImages() {
+    var I = C.images || {};
+    var hero = $("#hero-image");
+    if (hero && I.hero && I.hero.src) {
+      hero.src = I.hero.src;
+      if (I.hero.alt) hero.alt = I.hero.alt;
+      var lab = $(".hero-photo .sample-label");
+      if (lab && I.hero.label) lab.innerHTML = "<span>" + esc(I.hero.label) + "</span><strong>" + esc(I.hero.caption || "") + "</strong>";
+    }
+    var g = $("#gallery-grid");
+    if (g && I.gallery && I.gallery.length) {
+      g.innerHTML = I.gallery.map(function (im) {
+        return '<figure class="gallery-item"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || "") + '">' +
+          (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>";
+      }).join("");
+    }
+  }
+
   function renderHeroPatterns() {
     var defs = $("#hero-patterns");
     if (!defs) return;
@@ -487,14 +506,62 @@
       if (e.target.closest("[data-next]")) { if (validate(state.step)) go(state.step + 1); }
       if (e.target.closest("[data-prev]")) { go(state.step - 1); }
     });
+    function leadPayload() {
+      var base = (state.length || 0) * (state.width || 0);
+      return {
+        name: $("#c-name").value.trim(),
+        phone: $("#c-phone").value.trim(),
+        postcode: $("#c-postcode").value.trim().toUpperCase(),
+        preferredDay: $("#c-day").value.trim(),
+        notes: $("#c-notes").value.trim(),
+        roomLength: state.length,
+        roomWidth: state.width,
+        roomArea: Math.round(base * 100) / 100,
+        estimatedOrder: Math.round(base * (1 + waste / 100) * 100) / 100,
+        wastagePercent: waste,
+        flooring: nameOf(K.flooringTypes, state.floor),
+        subfloor: nameOf(K.subfloorOptions, state.prep),
+        underfloorHeating: state.ufh,
+        business: brand.name || "",
+        page: location.href,
+        _hp: $("#c-hp") ? $("#c-hp").value : ""
+      };
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (state.step !== 4) return;
       if (!validate(4)) return;
-      $("#done-summary").innerHTML = summaryHTML();
-      $("#done-text").textContent = "Thanks, " + $("#c-name").value.trim().split(" ")[0] + ". This is a template preview, so nothing has been sent — on a live site this request would reach the business. You can also send the summary on WhatsApp.";
-      updateWa();
-      go("done");
+      var btn = $('[data-panel="4"] button[type="submit"]', form);
+      var first = $("#c-name").value.trim().split(" ")[0];
+      btn.disabled = true;
+      btn.textContent = "Sending\u2026";
+      var endpoint = (C.enquiry && C.enquiry.endpoint) || "/api/enquiry";
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(leadPayload())
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok !== false, body: j }; });
+      }).catch(function () {
+        return { ok: false, body: {} };
+      }).then(function (res) {
+        btn.disabled = false;
+        btn.textContent = "Request Free Home Measure";
+        $("#done-summary").innerHTML = summaryHTML();
+        var done = $('[data-panel="done"] h3', form);
+        if (res.ok) {
+          done.textContent = "Thank you \u2014 your request has been received";
+          $("#done-text").textContent = res.body.mode === "demo"
+            ? "Thanks, " + first + ". This is a template preview in demo mode, so the request was checked but no email was sent. Once the email settings are added, requests like this arrive in the business inbox. You can also send the summary on WhatsApp."
+            : "Thanks, " + first + ". We'll be in touch shortly to arrange your free home measure. If you'd like a faster reply, send the summary on WhatsApp or give us a call.";
+        } else {
+          done.textContent = "Sorry \u2014 we couldn't send your request";
+          $("#done-text").textContent = (res.body && res.body.error ? res.body.error + " " : "") + "Please try again, or send your summary on WhatsApp or call us using the buttons below.";
+        }
+        updateWa();
+        go("done");
+      });
     });
     $("#wa-send").addEventListener("click", function (e) {
       if (!validate(1) || !validate(2) || !validate(3) || !validate(4)) { e.preventDefault(); return; }
@@ -535,6 +602,7 @@
   bindText();
   renderPreview();
   renderHero();
+  renderImages();
   renderHeroPatterns();
   renderTrust();
   renderRanges();

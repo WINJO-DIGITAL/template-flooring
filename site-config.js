@@ -55,6 +55,7 @@ window.SITE_CONFIG = {
   features: {
     calculator: true,
     ranges: true,
+    gallery: true,
     process: true,
     whyUs: true,
     reviews: true,
@@ -80,6 +81,31 @@ window.SITE_CONFIG = {
     primaryCta: "Book Free Home Measure",
     secondaryCta: "Calculate My Room Size",
     points: ["Free home measure & samples", "Clear, written quotes", "Supply and fit, start to finish"]
+  },
+
+  /* ---------- Photos (local files in assets/images/) ----------
+     Replace these with the client's own photos. Keep them as optimised
+     .jpg files over 800px wide. Every image path used on the page is listed here. */
+  images: {
+    hero: {
+      src: "assets/images/herringbone-living-room.jpg",
+      alt: "Bright living room with a natural oak herringbone floor, blue sofa and white media unit",
+      label: "Real oak herringbone",
+      caption: "Supplied & fitted in your home"
+    },
+    gallery: [
+      { src: "assets/images/oak-floor-hallway.jpg", alt: "Hallway with light oak plank flooring and a walnut sideboard", caption: "Oak plank hallway" },
+      { src: "assets/images/wood-floor-dining-room.jpg", alt: "Open-plan dining and living room with light wood flooring", caption: "Wood floor dining room" },
+      { src: "assets/images/tiled-bathroom.jpg", alt: "Modern bathroom with large-format wall and floor tiles", caption: "Tiled bathroom" }
+    ],
+    share: "og-image.png"
+  },
+
+  /* ---------- Enquiry form endpoint ----------
+     The calculator posts to this Vercel function (api/enquiry.js).
+     Set RESEND_API_KEY and ENQUIRY_TO_EMAIL in Vercel to deliver emails. */
+  enquiry: {
+    endpoint: "/api/enquiry"
   },
 
   /* ---------- Trust bar ---------- */
