@@ -1,0 +1,34 @@
+# Alder & Oak Flooring (WINJO Digital Template Preview)
+
+> Flooring and tiling specialists supplying and fitting across Blackpool and the Fylde Coast. We bring samples to your door and offer a free home measure.
+> NOTE: This is a WINJO Digital website template preview. The business name, contact details, reviews and ranges are example data.
+
+## Services
+- Herringbone LVT supply and fit
+- Click vinyl SPC and glue-down LVT
+- Engineered wood and laminate flooring
+- Carpets
+- Porcelain floor and wall tiling
+- Subfloor preparation: lifting old flooring, levelling compound, plywood overlay
+- Underfloor heating compatible installations
+
+## How it works
+1. Free home measure and samples
+2. Subfloor preparation
+3. Precision fitting
+4. Tidy handover
+
+## Room-size calculator
+Enter room length and width in metres; the calculator adds a 10% wastage allowance to estimate how much flooring to order.
+
+## Areas covered
+Blackpool, Bispham, Marton, Lytham, St Annes, Fleetwood, Cleveleys, Thornton, Poulton-le-Fylde, Kirkham, Wesham, Freckleton, Warton, Wrea Green, Garstang, Preston
+
+## Contact (example details)
+- Phone: 01253 496006
+- WhatsApp: 07700 900106
+- Email: hello@example.com
+- Hours: Mon-Fri 8am-6pm, Sat 9am-4pm
+
+## Pages
+- https://template-flooring.vercel.app/
