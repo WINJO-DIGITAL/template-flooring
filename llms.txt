@@ -31,4 +31,4 @@ Blackpool, Bispham, Marton, Lytham, St Annes, Fleetwood, Cleveleys, Thornton, Po
 - Hours: Mon-Fri 8am-6pm, Sat 9am-4pm
 
 ## Pages
-- https://template-flooring.vercel.app/
+- https://template-flooring-rosy.vercel.app/

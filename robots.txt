@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://template-flooring.vercel.app/sitemap.xml
+Sitemap: https://template-flooring-rosy.vercel.app/sitemap.xml

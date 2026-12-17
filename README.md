@@ -2,7 +2,7 @@
 
 A fast, mobile-first website template for UK flooring and tiling businesses, built by **WINJO Digital**.
 
-- **Live preview:** https://template-flooring.vercel.app
+- **Live preview:** https://template-flooring-rosy.vercel.app
 - **Demo brand:** *Alder & Oak Flooring* (Blackpool & the Fylde Coast) — **example / template data only**. The phone number (01253 496006) and WhatsApp number (07700 900106) are Ofcom reserved drama numbers.
 - **Stack:** plain HTML5, modern CSS and vanilla JavaScript. No build step, no frameworks, no image files (all floor swatches are drawn with SVG patterns, so there are no broken images).
 

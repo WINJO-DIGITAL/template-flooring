@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
     tagline: "Flooring & Tiling Specialists",
     logoMark: "A&O",
     region: "Blackpool & the Fylde Coast",
-    url: "https://template-flooring.vercel.app"
+    url: "https://template-flooring-rosy.vercel.app"
   },
 
   /* ---------- Contact (Ofcom reserved drama numbers) ---------- */
